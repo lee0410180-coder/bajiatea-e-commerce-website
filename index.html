@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>苗栗八甲紅茶趣 | 永續生態與客家職人茶香</title>
+    <meta name="description" content="探索苗栗八甲紅茶趣，品味結合客家文化、環境保育與職人工藝的精品紅茶。我們致力於生態永續與食農教育，提供您最純粹的茶園體驗與頂級茶品。">
+    <meta name="keywords" content="苗栗八甲, 紅茶, 貓裏紅, 客家文化, 生態永續, 食農教育, 精品茶, 綠色消費">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="苗栗八甲紅茶趣 | 永續生態與客家職人茶香">
+    <meta property="og:description" content="探索苗栗八甲紅茶趣，品味結合客家文化、環境保育與職人工藝的精品紅茶。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://your-github-username.github.io/bajia-tea/">
+    <meta property="og:type" content="website">
+
+    <!-- GA4 Tracking Code Placeholder (Commented out so it doesn't execute in preview, but ready for production) -->
+    <!--
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+    <script>
+        // Safe wrapper for GA tracking to prevent errors if GA is not fully loaded
+        function trackEvent(eventName, label) {
+            if (typeof gtag === 'function') {
+                gtag('event', eventName, {
+                    'event_category': 'User_Action',
+                    'event_label': label
+                });
+            }
+            console.log(`[Analytics Tracking] Event: ${eventName}, Label: ${label}`);
+        }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tea: {
+                            light: '#f1f8e9',
+                            DEFAULT: '#558b2f',
+                            dark: '#33691e',
+                            red: '#b71c1c',
+                            earth: '#8d6e63'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar for Chat */
+        .chat-scroll::-webkit-scrollbar { width: 6px; }
+        .chat-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .chat-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .slide-in-right { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        .slide-in-right.open { transform: translateX(0); }
+        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-overlay { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased relative">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-40 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-2" onclick="trackEvent('click', 'Nav_Logo')">
+                        <i class="fa-solid fa-leaf text-tea text-2xl"></i>
+                        <span class="font-bold text-xl tracking-wider text-tea-dark">八甲紅茶趣</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#story" class="text-gray-600 hover:text-tea transition">品牌故事</a>
+                    <a href="#value" class="text-gray-600 hover:text-tea transition">永續價值</a>
+                    <a href="#shop" class="text-gray-600 hover:text-tea transition">嚴選茶品</a>
+                    <a href="#trust" class="text-gray-600 hover:text-tea transition">品質保證</a>
+                    <a href="#faq" class="text-gray-600 hover:text-tea transition">常見問題</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart(); trackEvent('click', 'Nav_Cart');" class="relative p-2 text-gray-600 hover:text-tea transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-tea-red rounded-full">0</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden p-2 text-gray-600 hover:text-tea focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#story" class="block px-3 py-2 text-gray-600 hover:text-tea hover:bg-tea-light rounded-md">品牌故事</a>
+                <a href="#value" class="block px-3 py-2 text-gray-600 hover:text-tea hover:bg-tea-light rounded-md">永續價值</a>
+                <a href="#shop" class="block px-3 py-2 text-gray-600 hover:text-tea hover:bg-tea-light rounded-md">嚴選茶品</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-32 flex items-center justify-center min-h-[90vh] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=1920&q=80');">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <span class="text-tea-light font-medium tracking-widest uppercase mb-4 block">客家職人 × 生態保育</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">品一口八甲紅，<br>守護一片翠綠大地</h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                突破產量與環境限制，以數位化管理與友善農法，傳承苗栗貓裏紅的頂級工藝。邀請您一同參與綠色消費，支持台灣在地食農教育。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#shop" onclick="trackEvent('click', 'Hero_ShopNow')" class="px-8 py-4 bg-tea hover:bg-tea-dark text-white rounded-full font-bold transition shadow-lg transform hover:-translate-y-1">
+                    立即選購永續茶品
+                </a>
+                <a href="#story" onclick="trackEvent('click', 'Hero_LearnMore')" class="px-8 py-4 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-full font-bold transition border border-white/50">
+                    探索八甲故事
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Local Story -->
+    <section id="story" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://www.ardswc.gov.tw/Home/Content/Files/userfiles/images/travelrual_170.png" alt="苗栗八甲茶園採茶實景" class="rounded-2xl shadow-xl w-full object-cover h-[500px]">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-sm font-bold text-tea tracking-widest uppercase mb-2">關於苗栗八甲</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">從荒地到生態綠洲的復興之路</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        苗栗八甲茶區曾面臨人才斷層與環境變遷的挑戰。我們將傳統客家「愛物惜物」的精神融入茶園管理，推動「貓裏紅」品牌復興。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        透過導入數位化契作與友善農法，我們不僅克服了產量穩定性的痛點，更將茶園轉化為食農教育的基地。每一口茶，都蘊含著對土地的敬意與在地居民的生計支持。
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-tea"></i>
+                            <span class="text-gray-700">保育類野生動物共存茶園（如石虎棲地保護）</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-tea"></i>
+                            <span class="text-gray-700">傳承客家萎凋與發酵傳統工藝</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-tea"></i>
+                            <span class="text-gray-700">帶動青年返鄉，解決人才斷層</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points & Solutions (Value) -->
+    <section id="value" class="py-20 bg-tea-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12">我們如何解決產業與環境的痛點？</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-tea-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-cloud-sun-rain text-2xl text-tea"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">產量與環境的平衡</h4>
+                    <p class="text-gray-600 text-sm">面對氣候變遷與環境限制，我們採用<strong class="text-tea-dark">微氣候數據監測與生態友善農法</strong>，不盲目追求產量，而是確保土壤永續與每一季茶葉的最高品質。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-tea-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-mobile-screen-button text-2xl text-tea"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">品牌數位化轉型</h4>
+                    <p class="text-gray-600 text-sm">解決傳統農業人才斷層與通路管理問題。我們建立<strong class="text-tea-dark">區塊鏈產銷履歷與透明化電商</strong>，讓綠色消費者與企業能直接支持在地青農。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-tea-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-award text-2xl text-tea"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">突破價格紅海</h4>
+                    <p class="text-gray-600 text-sm">面對低價進口茶競爭，我們專注於<strong class="text-tea-dark">國際級精品茶工藝與食農體驗服務</strong>，賦予商品無可取代的文化與生態價值，建立品牌一致性。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop / Products -->
+    <section id="shop" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">嚴選永續茶品</h2>
+                <p class="text-gray-600">每一份購買，都是對台灣生態與客庄文化的支持。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=600&q=80" alt="八甲貓裏紅 頂級手採茶葉" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-tea-dark text-white text-xs font-bold px-3 py-1 rounded-full">精品推薦</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">八甲貓裏紅 頂級手採茶葉</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">帶有獨特蜜果香的客庄頂級紅茶，職人手工採摘，通過無農藥殘留認證，適合追求國際品質的品茶愛好者。</p>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-tea-red">NT$ 1,280</span>
+                            <button onclick="addToCart('八甲貓裏紅 頂級手採茶葉', 1280, 'https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=150&q=80')" class="px-4 py-2 bg-tea hover:bg-tea-dark text-white rounded-lg font-medium transition flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> 加入
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://www.tpda.com.tw/wp-content/uploads/2026/03/2f5519f484.webp" alt="永續生態茶包禮盒" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">綠色環保</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">永續生態茶包禮盒 (30入)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">採用可分解玉米澱粉材質茶包與再生紙盒包裝。適合日常辦公或作為企業ESG綠色採購禮贈品。</p>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-tea-red">NT$ 650</span>
+                            <button onclick="addToCart('永續生態茶包禮盒 (30入)', 650, 'https://images.unsplash.com/photo-1619864271813-fdf6961d56e7?auto=format&fit=crop&w=150&q=80')" class="px-4 py-2 bg-tea hover:bg-tea-dark text-white rounded-lg font-medium transition flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> 加入
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://img.rezio.io/size/786a668f-09b0-413d-814b-9648d0d19d27/c6191a82-1759-496e-b1fa-4ea71240264a.jpg" alt="親子茶園食農體驗券" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">熱門活動</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">親子茶園食農體驗券</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">專為女性客群與親子設計的週末活動。包含採茶、揉茶手作DIY、客家茶點品嚐，深入認識在地生態。</p>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-tea-red">NT$ 899</span>
+                            <button onclick="addToCart('親子茶園食農體驗券', 899, 'https://images.unsplash.com/photo-1544424756-324c45b78d2b?auto=format&fit=crop&w=150&q=80')" class="px-4 py-2 bg-tea hover:bg-tea-dark text-white rounded-lg font-medium transition flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> 加入
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison -->
+    <section id="compare" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">為什麼選擇八甲紅茶？</h2>
+                <p class="text-gray-600">我們拒絕妥協，堅持每一口茶的真實價值。</p>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="p-6 border-b border-gray-200 bg-gray-50 font-bold text-gray-600 w-1/3">比較項目</th>
+                            <th class="p-6 border-b border-gray-200 bg-tea-light font-bold text-tea-dark w-1/3 text-center">苗栗八甲紅茶</th>
+                            <th class="p-6 border-b border-gray-200 bg-gray-50 font-bold text-gray-500 w-1/3 text-center">一般市售商用紅茶</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-6 border-b border-gray-100 font-medium text-gray-700">環境與農法</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-tea-dark"><i class="fa-solid fa-leaf mr-2"></i>生態友善、無除草劑</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-gray-500">慣行農法、化肥催產</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 border-b border-gray-100 font-medium text-gray-700">生產履歷</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-tea-dark"><i class="fa-solid fa-qrcode mr-2"></i>區塊鏈透明追溯、產地直送</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-gray-500">來源混雜、多層經銷</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 border-b border-gray-100 font-medium text-gray-700">包裝物流</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-tea-dark"><i class="fa-solid fa-box-open mr-2"></i>環保減碳包裝、完善防潮物流</td>
+                            <td class="p-6 border-b border-gray-100 text-center text-gray-500">過度包裝、無碳足跡概念</td>
+                        </tr>
+                        <tr>
+                            <td class="p-6 font-medium text-gray-700">社會價值</td>
+                            <td class="p-6 text-center text-tea-dark"><i class="fa-solid fa-hands-holding-child mr-2"></i>支持青農返鄉、推廣客庄文化</td>
+                            <td class="p-6 text-center text-gray-500">純粹商業利潤導向</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Evidence -->
+    <section id="trust" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">顧客與專家的信任證據</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 text-center">
+                <div class="p-6">
+                    <i class="fa-solid fa-certificate text-4xl text-tea mb-4"></i>
+                    <h5 class="font-bold text-gray-900">SGS 470項</h5>
+                    <p class="text-sm text-gray-500">農藥未檢出認證</p>
+                </div>
+                <div class="p-6">
+                    <i class="fa-solid fa-medal text-4xl text-amber-500 mb-4"></i>
+                    <h5 class="font-bold text-gray-900">比利時 iTQi</h5>
+                    <p class="text-sm text-gray-500">風味絕佳二星獎</p>
+                </div>
+                <div class="p-6">
+                    <i class="fa-solid fa-earth-asia text-4xl text-blue-500 mb-4"></i>
+                    <h5 class="font-bold text-gray-900">綠色保育標章</h5>
+                    <p class="text-sm text-gray-500">友善石虎農作</p>
+                </div>
+                <div class="p-6">
+                    <i class="fa-solid fa-star text-4xl text-yellow-400 mb-4"></i>
+                    <h5 class="font-bold text-gray-900">4.9/5 顧客滿意</h5>
+                    <p class="text-sm text-gray-500">破千則真實五星好評</p>
+                </div>
+            </div>
+
+            <!-- Reviews -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 relative z-10 italic mb-4 mt-6">"身為重視環保的媽媽，這裡的茶包沒有塑膠微粒疑慮，孩子參加食農體驗後也更懂得珍惜食物了！"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-teal-200 rounded-full flex items-center justify-center text-teal-800 font-bold">林</div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900">林小姐 (女性/親子客群)</p>
+                            <p class="text-xs text-yellow-500"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 relative z-10 italic mb-4 mt-6">"喝得出貓裏紅特有的蜜香，品質穩定。知道購買同時還能支持家鄉苗栗的農業，讓人覺得很值得。"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-blue-800 font-bold">張</div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900">張先生 (回購型觀光客)</p>
+                            <p class="text-xs text-yellow-500"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-gray-200 absolute top-4 left-4"></i>
+                    <p class="text-gray-600 relative z-10 italic mb-4 mt-6">"我們公司一直尋找符合ESG理念的伴手禮，八甲紅茶的環保包裝和產銷履歷完美解決了我們的需求。"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-200 rounded-full flex items-center justify-center text-purple-800 font-bold">陳</div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900">陳經理 (企業採購)</p>
+                            <p class="text-xs text-yellow-500"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & Form Section -->
+    <section class="py-20 bg-tea-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-12">
+            
+            <!-- FAQ -->
+            <div id="faq" class="lg:w-1/2">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">常見問題與解決方式</h2>
+                <div class="space-y-4">
+                    <details class="group bg-white p-4 rounded-lg shadow-sm cursor-pointer" open>
+                        <summary class="font-bold text-gray-900 flex justify-between items-center">
+                            物流與包裝是否會造成環境負擔？
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <p class="text-gray-600 text-sm mt-3 border-t pt-3">
+                            我們痛點回應物流包裝的環保問題，全面採用FSC認證紙張與大豆油墨印刷，茶包材質為PLA可分解玉米澱粉。物流配送亦與提供減碳方案的車隊合作。
+                        </p>
+                    </details>
+                    <details class="group bg-white p-4 rounded-lg shadow-sm cursor-pointer">
+                        <summary class="font-bold text-gray-900 flex justify-between items-center">
+                            如何預約「食農教育」體驗活動？
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <p class="text-gray-600 text-sm mt-3 border-t pt-3">
+                            您可以直接在網站上購買「親子茶園食農體驗券」，完成結帳後，客服將透過Email與您確認預約日期。目前活動主要安排於週末。
+                        </p>
+                    </details>
+                    <details class="group bg-white p-4 rounded-lg shadow-sm cursor-pointer">
+                        <summary class="font-bold text-gray-900 flex justify-between items-center">
+                            大量採購或企業客製化有優惠嗎？
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <p class="text-gray-600 text-sm mt-3 border-t pt-3">
+                            有的。針對企業綠色採購、在地學校推廣，我們提供專屬報價與通路管理服務，確保品牌一致性。請填寫右方表單，由專人為您服務。
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div id="contact" class="lg:w-1/2">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">企業採購 / 詢價合作</h3>
+                    <form id="inquiry-form" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-tea focus:border-tea outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">聯絡電話</label>
+                                <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-tea focus:border-tea outline-none transition">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-tea focus:border-tea outline-none transition">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">需求類型</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-tea focus:border-tea outline-none transition">
+                                <option>企業大量採購 (ESG贈禮)</option>
+                                <option>學校食農教育合作</option>
+                                <option>一般商品詢問</option>
+                                <option>其他</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">留言內容</label>
+                            <textarea rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-tea focus:border-tea outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" onclick="trackEvent('click', 'Submit_Form')" class="w-full py-3 bg-tea-dark hover:bg-tea text-white rounded-lg font-bold transition flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> 送出詢問
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-leaf text-tea text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider text-white">苗栗八甲紅茶趣</span>
+                </a>
+                <p class="text-sm text-gray-400 mb-4 max-w-sm">
+                    堅持生態永續與客家職人精神，提供最高品質的貓裏紅。將環保理念落實於茶園管理與商品設計。
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-line text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">快速連結</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#story" class="hover:text-tea transition">品牌故事</a></li>
+                    <li><a href="#shop" class="hover:text-tea transition">線上購物</a></li>
+                    <li><a href="#faq" class="hover:text-tea transition">常見問題</a></li>
+                    <li><a href="#" class="hover:text-tea transition">隱私權政策</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">聯絡我們</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><i class="fa-solid fa-location-dot mr-2 w-4"></i>苗栗縣苗栗市八甲茶區</li>
+                    <li><i class="fa-solid fa-phone mr-2 w-4"></i>(037) 123-456</li>
+                    <li><i class="fa-solid fa-envelope mr-2 w-4"></i>service@bajia-tea.com.tw</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-800 text-sm text-center text-gray-500">
+            &copy; 2026 苗栗八甲紅茶趣. All rights reserved. 僅供展示與作品集使用。
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar (Drawer) -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-50 slide-in-right flex flex-col">
+        <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+            <h3 class="text-lg font-bold text-gray-900"><i class="fa-solid fa-cart-shopping mr-2 text-tea"></i>購物車</h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-800 focus:outline-none p-2">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-4 chat-scroll">
+            <div id="empty-cart-msg" class="text-center text-gray-500 py-10">
+                <i class="fa-solid fa-basket-shopping text-4xl mb-3 text-gray-300"></i>
+                <p>購物車是空的，快去選購好茶吧！</p>
+            </div>
+            <!-- Dynamic Cart Items Here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-4 border-t border-gray-100 bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold text-gray-600">總計</span>
+                <span id="cart-total" class="font-bold text-2xl text-tea-red">NT$ 0</span>
+            </div>
+            <button onclick="checkout()" class="w-full py-3 bg-tea hover:bg-tea-dark text-white rounded-lg font-bold transition flex justify-center items-center gap-2">
+                前往結帳 <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
+
+
+    <!-- AI Chatbot (Floating Bottom Right) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-4 flex-col h-[450px] transition-all">
+            <!-- Header -->
+            <div class="bg-tea text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=100&q=80" alt="客服" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">八甲綠色智能客服</h4>
+                        <p class="text-xs text-tea-light">線上</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-tea-light hover:text-white transition">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-gray-50 chat-scroll flex flex-col gap-3">
+                <!-- Welcome Message -->
+                <div class="flex gap-2">
+                    <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=100&q=80" alt="客服" class="w-8 h-8 rounded-full object-cover self-end">
+                    <div class="bg-white border border-gray-200 p-3 rounded-2xl rounded-bl-none text-sm text-gray-700 shadow-sm">
+                        您好！我是八甲紅茶的 AI 客服🌱<br>請問對我們的「茶品」、「食農體驗」或「環境環保」有什麼想了解的嗎？
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-3 border-t border-gray-200 bg-white">
+                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2 relative">
+                    <input type="text" id="chat-input" placeholder="輸入問題，例如：你們的茶環保嗎？" autocomplete="off"
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:border-tea focus:ring-1 focus:ring-tea transition pr-10">
+                    <button type="submit" class="absolute right-1 top-1 w-8 h-8 bg-tea hover:bg-tea-dark text-white rounded-full flex justify-center items-center transition">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button id="chat-toggle-btn" onclick="toggleChat()" class="w-14 h-14 bg-tea hover:bg-tea-dark text-white rounded-full shadow-lg flex justify-center items-center text-2xl transition transform hover:scale-110">
+            <i class="fa-solid fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- Shopping Cart Logic ---
+        let cart = [];
+        
+        function addToCart(name, price, image) {
+            cart.push({ name, price, image });
+            updateCartUI();
+            
+            // UI Feedback
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> 已加入';
+            btn.classList.replace('bg-tea', 'bg-green-600');
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.replace('bg-green-600', 'bg-tea');
+            }, 1500);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Badge
+            document.getElementById('cart-count').textContent = cart.length;
+            
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                // Clear all items except empty msg
+                Array.from(container.children).forEach(child => {
+                    if (child.id !== 'empty-cart-msg') container.removeChild(child);
+                });
+                totalEl.textContent = 'NT$ 0';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            // Clear current items
+            Array.from(container.children).forEach(child => {
+                if (child.id !== 'empty-cart-msg') container.removeChild(child);
+            });
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center gap-4 bg-white p-3 border border-gray-100 rounded-lg shadow-sm';
+                itemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md">
+                    <div class="flex-1">
+                        <h4 class="text-sm font-bold text-gray-900">${item.name}</h4>
+                        <p class="text-tea-red font-bold text-sm">NT$ ${item.price.toLocaleString()}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition p-2">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            totalEl.textContent = `NT$ ${total.toLocaleString()}`;
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                overlay.classList.add('hidden');
+            } else {
+                drawer.classList.add('open');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('購物車是空的喔！請先挑選商品。');
+                return;
+            }
+            trackEvent('click', 'Checkout_Button');
+            alert('這是一個前端展示網站。結帳功能將在正式部署後串接綠界或藍新金流。');
+        }
+
+        // --- Form Logic ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('感謝您的詢問！專人將於1-2個工作天內透過Email與您聯絡。');
+            e.target.reset();
+        }
+
+        // --- AI Chatbot Logic ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            const chatBtn = document.getElementById('chat-toggle-btn');
+            
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                chatWindow.classList.add('flex');
+                chatBtn.classList.add('hidden');
+                // Scroll to bottom
+                const msgs = document.getElementById('chat-messages');
+                msgs.scrollTop = msgs.scrollHeight;
+            } else {
+                chatWindow.classList.add('hidden');
+                chatWindow.classList.remove('flex');
+                chatBtn.classList.remove('hidden');
+            }
+        }
+
+        function appendMessage(text, isUser) {
+            const container = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex gap-2 ${isUser ? 'flex-row-reverse' : ''}`;
+            
+            let avatar = '';
+            if (!isUser) {
+                avatar = `<img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=100&q=80" alt="客服" class="w-8 h-8 rounded-full object-cover self-end">`;
+            }
+
+            const styleClass = isUser 
+                ? 'bg-tea text-white rounded-br-none' 
+                : 'bg-white border border-gray-200 text-gray-700 rounded-bl-none shadow-sm';
+
+            msgDiv.innerHTML = `
+                ${avatar}
+                <div class="p-3 rounded-2xl text-sm max-w-[80%] ${styleClass} leading-relaxed">
+                    ${text}
+                </div>
+            `;
+            
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            // 1. User Message
+            appendMessage(text, true);
+            inputEl.value = '';
+
+            // 2. Simulate AI Typing delay
+            setTimeout(() => {
+                const response = getAIResponse(text);
+                appendMessage(response, false);
+            }, 600 + Math.random() * 500);
+        }
+
+        // Simple Keyword-based AI logic based on prompt requirements
+        function getAIResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('環保') || q.includes('永續') || q.includes('環境') || q.includes('生態')) {
+                return '感謝您重視環保！我們採用生態友善農法，不使用化學除草劑，茶園更是石虎的友善棲地。此外，我們的包裝採用FSC認證紙張與可分解茶包，實踐綠色消費。🌱';
+            }
+            if (q.includes('茶') || q.includes('商品') || q.includes('貓裏紅') || q.includes('買')) {
+                return '我們的招牌是「八甲貓裏紅」，帶有獨特蜜果香！如果您喜歡親手泡茶，推薦「頂級手採茶葉」；如果想要方便或送禮，推薦「永續生態茶包禮盒」喔！🍵 您想了解哪一款呢？';
+            }
+            if (q.includes('體驗') || q.includes('親子') || q.includes('活動') || q.includes('食農')) {
+                return '我們非常推薦「親子茶園食農體驗券」！活動包含採茶、揉茶DIY，以及在地客庄茶點品嚐，非常適合全家大小一起來親近大自然。👨‍👩‍👧‍👦 您可以點擊「嚴選茶品」區塊購買。';
+            }
+            if (q.includes('運費') || q.includes('物流')) {
+                return '全館消費滿 NT$ 1,500 即可享免運費優惠。我們合作的物流也有推動減碳配送方案喔！📦';
+            }
+            if (q.includes('客家') || q.includes('在地')) {
+                return '八甲茶區傳承了深厚的客家「愛物惜物」精神。我們的製茶工藝融合了傳統萎凋與發酵技術，並致力於帶動在地青農返鄉，解決人才斷層問題。';
+            }
+            if (q.includes('你好') || q.includes('嗨') || q.includes('hello')) {
+                return '您好！很高興為您服務。有任何關於茶葉、環保理念或大量採購的問題，都可以隨時問我喔！';
+            }
+            return '這是一個好問題！我是 AI 智慧客服，若需要更詳細的解答（如大量客製化採購），歡迎填寫網頁下方的表單，會有專人為您服務！或者您可以試著問我關於「環保」、「茶品推薦」或「食農體驗」的問題喔！';
+        }
+    </script>
+</body>
+</html>
